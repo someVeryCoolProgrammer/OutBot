@@ -9,7 +9,7 @@
 - [Developer ID And Env](#developer-id-and-env)
 - [Adding Your Bot To Your Apps/Servers](#adding-your-bot-to-your-appsservers)
 - [Run OutBot](#run-outbot)
-- [Notes](#notes)
+- [Contributing](#contributing)
 
 # About
 
@@ -96,3 +96,7 @@ make runW
 # Unix
 make runU
 ```
+
+# Contributing
+
+To contribute to OutBot, start off ny reading [CONTRIBUTING.md](https://github.com/someVeryCoolProgrammer/OutBot/blob/main/CONTRIBUTING.md). All contributions are greatly appreciated no matter how big or small. Ideas for your first contributions include: writting a test for a util, fixing a documentation error, fixing a bug, and making OutBot easier to configure.
