@@ -5,7 +5,6 @@
 - [Requirements](#requirements)
 - [Getting A Local Copy Of OutBot](#getting-a-local-copy-of-outbot)
 - [Virtual Environment](#virtual-environment)
-- [Installing Dependencies](#installing-dependencies)
 - [Developer ID And Env](#developer-id-and-env)
 - [Adding Your Bot To Your Apps/Servers](#adding-your-bot-to-your-appsservers)
 - [Run OutBot](#run-outbot)
@@ -13,7 +12,7 @@
 
 # About
 
-OutBot is a self-hosted, open source, privacy respecting Discord general utility bot built using **discord.py**. OutBot aims to reduce the amount of discord bots in your server to just 1.  
+OutBot is a self-hosted, open-source, privacy respecting, general utility, and easy to use discord bot built using **discord.py**. OutBot aims to reduce the amount of discord bots in your server to just 1.  
 
 [![OutBot's Version](https://img.shields.io/github/v/release/someVeryCoolProgrammer/OutBot)](https://github.com/someVeryCoolProgrammer/OutBot/releases/latest)
 
@@ -25,8 +24,8 @@ OutBot is a self-hosted, open source, privacy respecting Discord general utility
 
 - [Python >= 3.10](https://www.python.org/downloads/)
 - [git](https://git-scm.com/install/)
-- [make (Only if you're on windows)](https://gnuwin32.sourceforge.net/packages/make.htm)
-- Text editor of your choice (eg: vscode, vscodium, nvim, etc)
+- [make](https://gnuwin32.sourceforge.net/packages/make.htm)
+- Text editor of your choice (eg: neovim)
 - Discord account and application
 
 # Getting A Local Copy Of OutBot
@@ -58,17 +57,6 @@ Activating It:
 source .venv/bin/activate
 ```
 
-# Installing Dependencies:
-
-Installing Dependencies:
-```shell
-# Windows:
-make installW
-
-Unix:
-make installU
-```
-
 # Developer Id And Env
 
 Create a new file called config/.env and make sure it is in .gitignore. Create a variable called DISCORD_TOKEN. To get your discord bot's token. Head over to [Discord Developer Portal](https://discord.com/developers/home), click "Bot" and then click "Reset Token". Click "Yes do it to" confirm. Copy your Discord token into the file ".env". DO NOT SHARE YOUR DISCORD BOT TOKEN WITH ANYONE. IF YOU DO, YOU GIVE THEM ACCESS TO YOUR BOT.
@@ -88,11 +76,7 @@ OutBot's Invite Link (User): https://discord.com/oauth2/authorize?client_id=YOUR
 
 # Run OutBot
 
-Run OutBot On Windows:
+Run OutBot, and install dependencies:
 ```shell
-# Windows:
-make runW
-
-# Unix
-make runU
+make
 ```

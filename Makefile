@@ -1,57 +1,27 @@
-# Stands for: Requirements Windows Core
-requirementsWC = pip install -r requirements/core.txt
+ifeq ($(OS),Windows_NT)
+    PYTHON := py -3
+else
+    PYTHON := python3
+endif
 
-# Stands for: Requirements Windows Developer 
-requirementsWD = pip install -r requirements/developer.txt
+PIP := $(PYTHON) -m pip
 
-# Stands for: Requirements Windows Test 
-requirementsWT = pip install -r requirements/test.txt
+CORE := requirements/core.txt
+DEVELOPER := requirements/developer.txt
+TEST := requirements/test.txt
 
-# Stands for: Requirements Unix Core
-requirementsUC = pip3 install -r requirements/core.txt
+.PHONY: install install_core install_developer install_test run
 
-# Stands for: Install Unix Developer 
-requirementsUD = pip3 install -r requirements/developer.txt
+all: install_core install_developer install_test run
 
-# Stands for: Install Unix Test
-requirementsUT = pip3 install -r requirements/test.txt
+install_core:
+	$(PIP) install -r $(CORE)
 
-# Stands for: Python Interpreter Windows
-PIW = python
+install_developer:
+	$(PIP) install -r $(DEVELOPER)
 
-# Stands for: Python Interpreter Unix
-PIU = python3
+install_test:
+	$(PIP) install -r $(TEST)
 
-.PHONY: installW, installU, runW, runU
-
-# Stands for: Install Windows
-installW:
-    # Stands for: Requirements Windows Core 
-	$(requirementsWC)
-    
-    # Stands for: Requirements Windows Developer 
-	$(requirementsWD)
-    
-    # Stands for: Requirements Windows Test 
-	$(requirementsWT)
-
-# Stands for: Install Unix
-installU:
-
-    # Stands for: Install Unix Core
-	$(requirementsUC)
-
-    # Stands for: Install Unix Developer
-	$(requirementsUD)
-
-    # Stands for: Install Unix Test
-	$(requirementsUT)
-
-# Stands for: Run Windows
-runW:
-	$(PIW) -m bot
-
-# Stands for: Run Unix
-runU:
-	$(PIU) -m bot
-
+run:
+	$(PYTHON) -m bot
