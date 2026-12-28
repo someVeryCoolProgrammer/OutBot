@@ -19,7 +19,7 @@ from utils import (
 async def test_information_commands_ping_button() -> None:
     """Tests /info ping"""
     bot = Mock(spec=OutBot)
-    bot.latency: float = 0.090
+    bot.latency = 0.090
 
     information_commands = InformationCommands(bot)
 
