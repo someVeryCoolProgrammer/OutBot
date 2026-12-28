@@ -16,7 +16,7 @@ class OutBot(discord.Client):
         self.tree.on_error = on_app_command_error
 
     async def setup_hook(self) -> None:
-        """Loads all cogs and syncs all commands to the command tree"""
+        """Loads all cogs and syncs all commands to the command tree."""
 
         commands_path = Path("commands")
 

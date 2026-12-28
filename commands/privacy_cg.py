@@ -6,7 +6,7 @@ from utils import PRIVACY_POLICY, make_embed
 
 
 class PrivacyCommands(app_commands.Group):
-    """Information about privacy (OutBot)."""
+    """Information about privacy."""
 
     def __init__(self):
         super().__init__(name="privacy")
@@ -17,16 +17,7 @@ class PrivacyCommands(app_commands.Group):
     )
     @app_commands.checks.cooldown(1, 30, key=lambda interaction: interaction.user.id)
     async def data(self, interaction: discord.Interaction) -> None:
-        """
-        What data does OutBot collect about you/process
-
-        Args:
-            interaction (discord.Interaction): The Discord command being invoked.
-
-        Cooldown:
-            1 message per user every 30 seconds. This only applies the command they just used.
-        """
-
+        """What data does OutBot collect/process about you."""
         await interaction.response.send_message(
             embed=make_embed(
                 title="🗃️ What data does OutBot collect?\n",

@@ -24,15 +24,7 @@ class InformationCommands(app_commands.Group):
     )
     @app_commands.checks.cooldown(1, 30, key=lambda interaction: interaction.user.id)
     async def ping(self, interaction: discord.Interaction) -> None:
-        """
-        Sends Outbot's ping when a button is clicked.
-
-        Args:
-            interaction (discord.Interaction): The Discord command being invoked.
-
-        Cooldown:
-            1 message per user every 30 seconds. This only applies the command they just used.
-        """
+        """Sends Outbot's ping when a button is clicked."""
         gateway_latency: int = round(self.bot.latency * 1000)
 
         await interaction.response.send_message(
@@ -53,16 +45,7 @@ class InformationCommands(app_commands.Group):
         self,
         interaction: discord.Interaction,
     ) -> None:
-        """
-        OutBot's command guide.
-
-        Args:
-            interaction (discord.Interaction): The Discord command being invoked.
-
-        Cooldown:
-            1 message per user every 30 seconds. This only applies the command they just used.
-        """
-
+        """OutBot's command guide."""
         await interaction.response.send_message(
             embed=make_embed(
                 title="📋 OutBot's Command List: \n",
@@ -100,15 +83,7 @@ class InformationCommands(app_commands.Group):
     )
     @app_commands.checks.cooldown(1, 30, key=lambda interaction: interaction.user.id)
     async def about(self, interaction: discord.Interaction) -> None:
-        """
-        General information about OutBot.
-
-        Args:
-            interaction (discord.Interaction): The Discord command being invoked.
-
-        Cooldown:
-            1 message per user every 30 seconds. This only applies the command they just used.
-        """
+        """General information about OutBot."""
         embed_message: discord.Embed = discord.Embed(
             title="About: ",
             description=(
@@ -124,39 +99,6 @@ class InformationCommands(app_commands.Group):
             text="OutBot was made with python using discord.py.",
         )
 
-        await interaction.response.send_message(embed=embed_message)
-
-    @app_commands.command(
-        name="roadmap",
-        description="Planned Features For OutBot!",
-    )
-    @app_commands.checks.cooldown(1, 30, key=lambda interaction: interaction.user.id)
-    async def roadmap(self, interaction: discord.Interaction) -> None:
-        """
-        Features OutBot will get in future updates.
-
-        Args:
-            interaction (discord.Interaction): The Discord command being invoked.
-        Cooldown:
-            1 message per user every 30 seconds. This only applies the command they just used.
-        """
-        embed_message: discord.Embed = discord.Embed(
-            title="OutBot's Planned Features: ",
-            description=(
-                "# User: \n"
-                "- ||❌️|| Making downloading OutBot easier.\n"
-                "- ||❌️|| Host Outbot's privacy policy and terms of service on a website.\n"
-                "\n# Code quality: \n"
-                "- ||🛠️|| Less repeated code.\n"
-                "- ||🛠️|| More automation"
-            ),
-            colour=discord.Colour.green(),
-        )
-        embed_message.add_field(
-            name="Key: ",
-            value="✅ = Feature completed - 🛠️ = In development - ❌️ = Did not started to working on feature",
-            inline=True,
-        )
         await interaction.response.send_message(embed=embed_message)
 
 

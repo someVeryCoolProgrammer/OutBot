@@ -20,15 +20,7 @@ class CommunicationCommands(app_commands.Group):
         self,
         interaction: discord.Interaction,
     ) -> None:
-        """
-        OutBot greets you.
-
-        Args:
-            interaction (discord.Interaction): The discord command being invoked.
-
-        Cooldown:
-            1 message per user every 30 seconds. This only applies the command they just used.
-        """
+        """OutBot greets you."""
         await interaction.response.send_message("Hello!")
 
     @app_commands.command(
@@ -46,14 +38,7 @@ class CommunicationCommands(app_commands.Group):
         DM the user
 
         Args:
-            interaction (discord.Interaction): The Discord command being invoked.
             message (str): The message the user wants to be DMed by OutBot. Maximum length: 1000 characters.
-
-        Allowed Mentions:
-            None
-
-        Cooldown:
-            1 message per user every 30 seconds. This only applies the command they just used.
         """
         if await send_censor_word_warning(interaction, message):
             return
@@ -98,16 +83,8 @@ class CommunicationCommands(app_commands.Group):
     ) -> None:
         """
         Says what the user passed in.
-
         Args:
-            interaction (discord.Interaction): The Discord command being invoked.
             message (str): What the user wants OutBot to say. Maximum length: 750 characters.
-
-        Allowed Mention:
-            None
-
-        Cooldown:
-            1 message per user every 30 seconds. This only applies the command they just used.
         """
         if await send_censor_word_warning(interaction, message):
             return

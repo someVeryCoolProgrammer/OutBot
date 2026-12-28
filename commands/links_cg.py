@@ -25,15 +25,7 @@ class LinksCommands(app_commands.Group):
         self,
         interaction: discord.Interaction,
     ) -> None:
-        """
-        Sends OutBot's GitHub link.
-
-        Args:
-            interaction (discord.Interaction): The Discord command being invoked.
-
-        Cooldown:
-            1 message per user every 30 seconds. This only applies the command they just used.
-        """
+        """Sends OutBot's GitHub link."""
         await interaction.response.send_message(GITHUB_LINK)
 
     @app_commands.command(
@@ -42,16 +34,7 @@ class LinksCommands(app_commands.Group):
     )
     @app_commands.checks.cooldown(1, 30, key=lambda interaction: interaction.user.id)
     async def policy(self, interaction: discord.Interaction) -> None:
-        """
-        Sends all of OutBot's policy link.
-
-        Args:
-            interaction (discord.Interaction): The Discord command being invoked.
-
-        Cooldown:
-            1 message per user every 30 seconds. This only applies the command they just used.
-        """
-
+        """Sends all of OutBot's policy link."""
         await interaction.response.send_message(
             embed=make_embed(
                 title="OutBot's Policy Links: \n",

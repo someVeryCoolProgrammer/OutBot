@@ -31,7 +31,7 @@ jobs:
 
       - name: Run tests
         env:
-        # These are some junk values that are needed to run tests. It is not a real bot token or a real discord id.
+        # These are some junk values that are needed to run tests. They are not a real bot token or a real discord id.
           DEVELOPER_ID: ${{ secrets.DEVELOPER_ID }}
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
         run: python -m pytest
@@ -41,4 +41,3 @@ jobs:
 
       - name: Run CodeSpell
         run: codespell --ignore-words-list cunt
-

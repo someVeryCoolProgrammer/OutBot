@@ -20,15 +20,7 @@ class RulesCommands(app_commands.Group):
         self,
         interaction: discord.Interaction,
     ) -> None:
-        """
-        OutBot's rules.
-
-        Args:
-            interaction (discord.Interaction): The Discord command being invoked.
-
-        Cooldown:
-            1 message per user every 30 seconds. This only applies the command they just used.
-        """
+        """OutBot's rules."""
         await interaction.response.send_message(
             embed=make_embed(
                 title="📜OutBot Rules: ",

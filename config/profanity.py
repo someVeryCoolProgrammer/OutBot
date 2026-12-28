@@ -28,7 +28,6 @@ CENSOR_WORDS: Final[tuple[str, ...]] = (
     "cum",
     "prick",
     "faggotist",
-    # DO NOT CHANGE "cunt" to "count" or "hunt". Ignore codespell ONLY FOR THIS FILE
     "cunt",
     "nigguh",
     "niagr",

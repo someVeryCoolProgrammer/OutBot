@@ -18,7 +18,7 @@ else:
 
 
 class DeveloperCommands(app_commands.Group):
-    """Information about OutBot's developers."""
+    """Information about OutBot's developers or developer commands."""
 
     def __init__(self, bot: OutBot) -> None:
         super().__init__(name="developer")
@@ -33,16 +33,7 @@ class DeveloperCommands(app_commands.Group):
         self,
         interaction: discord.Interaction,
     ) -> None:
-        """
-        Sends the developers that develop OutBot.
-
-        Args:
-            interaction (discord.Interaction): The Discord command being invoked.
-
-        Cooldown:
-            1 message per user every 30 seconds. This only applies the command they just used.
-        """
-
+        """Sends the developers that develop OutBot."""
         await interaction.response.send_message(
             embed=make_embed(
                 title="OutBot's Contributors/Developers: ",
@@ -57,16 +48,7 @@ class DeveloperCommands(app_commands.Group):
     )
     @app_commands.checks.cooldown(1, 86400, key=lambda interaction: interaction.user.id)
     async def sync(self, interaction: discord.Interaction) -> None:
-        """
-        Syncs Bot Command Tree
-
-        Args:
-            interaction (discord.Interaction): The Discord command being invoked.
-
-        Cooldown:
-            1 message per user every 86400 seconds or 1 message per user every day. This only applies the command they just used.
-        """
-
+        """Syncs Bot Command Tree."""
         if interaction.user.id != developer_id_int:
             await interaction.response.send_message(
                 embed=make_embed(

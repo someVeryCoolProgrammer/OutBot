@@ -33,9 +33,6 @@ class ModerationCommands(app_commands.Group):
         Args:
             user (discord.Member): The discord user you want to ban
             reason (str): The reason you want to ban the user
-
-        Cooldown:
-            1 message per user every 30 seconds or 1 message per user every day. This only applies the command they just used.
         """
         await interaction.response.defer(ephemeral=True)
 
@@ -88,9 +85,6 @@ class ModerationCommands(app_commands.Group):
         Args:
             user (discord.Member): The member you want to kick from a server
             reason (str): The reason you would like to the the member
-
-        Cooldown:
-            1 message per user every 30 seconds or 1 message per user every day. This only applies the command they just used.
         """
         await interaction.response.defer(ephemeral=True)
 
@@ -144,9 +138,6 @@ class ModerationCommands(app_commands.Group):
         Args:
             user (discord.Member): The discord user you want to ban
             reason (str): The reason you want to ban the user
-
-        Cooldown:
-            1 message per user every 30 seconds or 1 message per user every day. This only applies the command they just used.
         """
 
         try:

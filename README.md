@@ -96,7 +96,3 @@ make runW
 # Unix
 make runU
 ```
-
-# Contributing
-
-To contribute to OutBot, start off ny reading [CONTRIBUTING.md](https://github.com/someVeryCoolProgrammer/OutBot/blob/main/CONTRIBUTING.md). All contributions are greatly appreciated no matter how big or small. Ideas for your first contributions include: writting a test for a util, fixing a documentation error, fixing a bug, and making OutBot easier to configure.

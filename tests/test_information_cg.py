@@ -19,7 +19,7 @@ from utils import (
 async def test_information_commands_ping_button() -> None:
     """Tests /info ping"""
     bot = Mock(spec=OutBot)
-    bot.latency = 0.090
+    bot.latency: float = 0.090
 
     information_commands = InformationCommands(bot)
 
@@ -103,37 +103,3 @@ async def test_information_commands_about() -> None:
     )
     assert embed_message.colour == discord.Colour.blurple()
     assert embed_message.footer.text == "OutBot was made with python using discord.py."
-
-
-@pytest.mark.asyncio
-async def test_information_commands_roadmap() -> None:
-    """Tests /info roadmap"""
-
-    bot = Mock(spec=OutBot)
-    interaction = Mock()
-    interaction.response.send_message = AsyncMock()
-
-    information_commands = InformationCommands(bot)
-
-    await information_commands.roadmap.callback(information_commands, interaction)
-
-    call = interaction.response.send_message.call_args
-    embed_message = call.kwargs["embed"]
-
-    assert embed_message.title == "OutBot's Planned Features: "
-    assert embed_message.description == (
-        "# User: \n"
-        "- ||❌️|| Making downloading OutBot easier.\n"
-        "- ||❌️|| Host Outbot's privacy policy and terms of service on a website.\n"
-        "\n# Code quality: \n"
-        "- ||🛠️|| Less repeated code.\n"
-        "- ||🛠️|| More automation"
-    )
-    assert embed_message.colour == discord.Colour.green()
-    assert len(embed_message.fields) == 1
-    assert embed_message.fields[0].name == "Key: "
-    assert (
-        embed_message.fields[0].value
-        == "✅ = Feature completed - 🛠️ = In development - ❌️ = Did not started to working on feature"
-    )
-    assert embed_message.fields[0].inline is True
